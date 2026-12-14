@@ -26,10 +26,10 @@ class Solution
 
             while(p2 != s.end()) 
             {
-                if(window.find(*p2) == -1)
+                if(window.find(*p2) == std::string::npos)
                 {
                     len += 1;
-                    window.insert(*p2);
+                    window.push_back(*p2);
                     p2 += 1;
                 }
                 else 
