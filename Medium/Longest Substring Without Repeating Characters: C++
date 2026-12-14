@@ -29,7 +29,7 @@ class Solution
                 if(window.find(*p2) == -1)
                 {
                     len += 1;
-                    window += *p2;
+                    window.insert(*p2);
                     p2 += 1;
                 }
                 else 
