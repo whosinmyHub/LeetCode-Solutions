@@ -1,3 +1,11 @@
+/*
+Complexity: O(N^2)
+
+Discussion: My solution is inspired by the sliding window algorithm. Two pointers look at each character 
+in the string via the "window" that is between one another. However, to know if any new characters already exist within
+the window, std::basic_string::find is called for each iteration (N times). This makes the total complexity of the solution N * N = N^2 or O(N^2).
+*/
+
 #include<iostream>
 #include<string>
 #include<print>
