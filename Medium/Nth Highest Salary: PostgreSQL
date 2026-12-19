@@ -1,0 +1,14 @@
+CREATE OR REPLACE FUNCTION NthHighestSalary(N INT) RETURNS TABLE (Salary INT) AS $$
+BEGIN
+    IF N < 1 
+        THEN RETURN;
+    END IF;
+
+  RETURN QUERY (
+    SELECT DISTINCT Employee.salary as s 
+    FROM Employee
+    ORDER BY s DESC
+    OFFSET N - 1
+    LIMIT 1
+  );
+END;
