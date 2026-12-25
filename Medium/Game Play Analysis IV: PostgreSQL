@@ -1,0 +1,14 @@
+WITH a1 AS (
+    SELECT player_id
+    FROM Activity AS a
+    GROUP BY player_id
+    HAVING MIN(a.event_date) + 1 IN (SELECT b.event_date
+                                    FROM Activity as b
+                                    WHERE a.player_id = b.player_id)
+
+)
+
+SELECT (COALESCE (COUNT(DISTINCT a1.player_id)::NUMERIC
+        / NULLIF(COUNT(DISTINCT a2.player_id), 0), 0))::NUMERIC(3,2) 
+        as fraction
+FROM Activity AS a2, a1
