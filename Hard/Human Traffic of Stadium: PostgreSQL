@@ -51,7 +51,7 @@ Stadium =
 | 8  | 2017-01-09 | 188    |    6       | 8 - 6 = 2
 
 Stadium =
-| id | visit_date | people |  row__num   |  island
+| id | visit_date | people |  row__num  |  island
 | -- | ---------- | ------ | ------     | ---------
 | 5  | 2017-01-05 | 145    |    3       |   2
 | 6  | 2017-01-06 | 1455   |    4       |   2
