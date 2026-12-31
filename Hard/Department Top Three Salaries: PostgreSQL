@@ -1,0 +1,16 @@
+WITH salary_ranks AS (
+    SELECT 
+        e.name, 
+        e.salary, 
+        e.departmentId,
+        DENSE_RANK() OVER(PARTITION BY e.departmentId ORDER BY e.salary DESC) AS rank
+    FROM Employee e
+),
+top_three AS (
+    SELECT s.name AS Employee, s.salary AS Salary, d.name AS Department
+    FROM salary_ranks s, Department d
+    WHERE s.departmentId = d.id AND s.rank <= 3
+)
+
+SELECT Department, Employee, Salary
+FROM top_three
